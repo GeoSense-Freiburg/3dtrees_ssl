@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3DtreesSSL</title>
+<link rel="icon" type="image/png" href="static/img/favicon.png">
 <meta name="claude:search" content="Project page for 3DtreesSSL, a forest point cloud foundation model pretrained on community-contributed LiDAR. It opens with a continuously scrolling band of forest point clouds from sixteen sites coloured by learned features, then the paper title, authors and links, and a before/after slider between height colouring and feature PCA colouring.">
 <meta name="description" content="3DtreesSSL: a forest point cloud encoder pretrained on community-contributed close-range LiDAR from 3Dtrees.earth.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -9,11 +10,6 @@
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
 body{margin:0;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}a{color:var(--green)}
-nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
-nav b{font-size:18px;letter-spacing:-.01em}nav b span{color:var(--green)}
-nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}nav .links a{text-decoration:none;color:var(--ink2)}nav .links a:hover{color:var(--green)}
-@media(max-width:600px){nav .links{display:none}}
 /* rotating band */
 .pcawrap{padding-top:28px}.pcawrap h2{margin:0 0 4px}
 .band{position:relative;overflow:hidden;border-radius:18px;padding:28px 0 8px;background:radial-gradient(ellipse 70% 80% at 50% 55%,#eef2fb 0%,#fff 70%)}
@@ -29,9 +25,11 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}n
 @media(prefers-reduced-motion:reduce){.track{animation:none}.band{overflow-x:auto}.tile{animation:none;opacity:1}}
 .bandcap{text-align:left;font-size:13px;color:var(--muted);margin:6px 0 0}
 /* title block */
-.intro{padding:44px 0 8px}
+.intro{padding:56px 0 8px}
 .over{padding:36px 0 56px;border-bottom:1px solid var(--line)}.over .lead{margin:0}
 h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:0 0 18px;font-weight:700;max-width:980px;letter-spacing:-.025em}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);font-weight:700;font-size:22px;letter-spacing:-.01em;margin-bottom:20px}.brand img{width:48px;height:48px;border-radius:10px}
+.btn img{width:20px;height:20px;margin-right:8px;border-radius:4px}
 .pill{display:inline-block;background:#dbeafe;color:#1e40af;font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
 h1 span{color:var(--ink)}
 .authors{font-size:15px;color:var(--ink2);max-width:960px}.authors sup{color:var(--green)}
@@ -65,11 +63,8 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0 0 14px;letter-spacing
 footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 </style></head>
 <body>
-<nav><div class="wrap"><b><span>3Dtrees</span>SSL</b>
-  <div class="links"><a href="#pca">Feature explorer</a><a href="https://github.com/ayushi-3536/3DtreesSSL_release">Code</a><a href="https://huggingface.co/ayushi3536/3DtreesSSL">Model</a><a href="https://3dtrees.earth">3Dtrees.earth</a></div>
-</div></nav>
-
 <header class="intro"><div class="wrap">
+  <a class="brand" href="https://3dtrees.earth"><img src="static/img/3dtrees-logo-192.png" alt="3Dtrees.earth logo">3Dtrees.earth</a><br>
   <div class="pill">Forest point cloud foundation model</div>
   <h1><span>3DtreesSSL</span>: Learning Forest Point Cloud Foundation Models From Community-Contributed Close-Range LiDAR</h1>
   <div class="authors">Ayushi Sharma<sup>1</sup>, Bibek Thapa<sup>2,3</sup>, Rohit Mohan<sup>2</sup>, Kilian Gerberding<sup>1</sup>, Janusch Vajna-Jehle<sup>1</sup>, Daniel Lusk<sup>1</sup>, Julian Frey<sup>4</sup>, Yuanwen Yue<sup>5</sup>, Damien Robert<sup>6</sup>, Konrad Schindler<sup>5</sup>, Abhinav Valada<sup>2</sup>, Teja Kattenborn<sup>1</sup></div>
@@ -77,7 +72,7 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
   <div class="btns">
     <a class="btn primary" href="https://github.com/ayushi-3536/3DtreesSSL_release">Code →</a>
     <a class="btn" href="https://huggingface.co/ayushi3536/3DtreesSSL">Model on Hugging Face</a>
-    <a class="btn" href="https://3dtrees.earth">3Dtrees.earth</a>
+    <a class="btn" href="https://3dtrees.earth"><img src="static/img/3dtrees-logo-192.png" alt="">3Dtrees.earth</a>
     <span class="btn off">Paper (coming soon)</span>
   </div>
 </div></header>
@@ -85,7 +80,7 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
 <div class="wrap pcawrap">
 <h2>PCA analysis</h2>
 <div class="band" aria-label="Forest point clouds from sixteen sites coloured by 3DtreesSSL features"><div class="track" id="track"></div></div>
-<p class="bandcap">Point clouds from 16 forest sites, coloured by the first three principal components of 3DtreesSSL features. Hover to pause.</p>
+<p class="bandcap">Point clouds from 16 forest sites, coloured by the first three principal components of 3DtreesSSL features. One PCA is fitted on all 16 tiles, so colours are comparable across sites. Hover to pause.</p>
 </div>
 
 <section class="over"><div class="wrap">
@@ -94,7 +89,7 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
 
 <section class="alt" id="pca"><div class="wrap">
   <h2>Feature explorer</h2>
-  <p class="lead">Drag the slider to compare each tile coloured by height with the same tile coloured by the first three principal components of the multiscale 3DtreesSSL encoder features. PCA is performed independently for each tile.</p>
+  <p class="lead">Drag the slider to compare each tile coloured by height with the same tile coloured by the first three principal components of the multiscale 3DtreesSSL encoder features. One PCA is fitted jointly on all 16 tiles, so the same colour marks similar features in every site.</p>
   <div class="tabs" id="tabs"></div>
   <div class="two">
     <div class="stage"><div class="compare" id="cmp">
@@ -107,7 +102,7 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
       <p><b id="site-name"></b></p>
       <p>Height<div class="bar"></div><span class="small">low → high</span></p>
       <p>Feature PCA<div class="pcabar"></div><span class="small">first three components mapped to RGB; similar colours mean similar features</span></p>
-      <p class="small">No labels are used during pretraining. Across sites, recurring feature patterns appear for structural components such as stems, branches, foliage and the forest floor. Colours are comparable within a tile, not between tiles.</p>
+      <p class="small">No labels are used during pretraining. Across sites, recurring feature patterns appear for structural components such as stems, branches, foliage and the forest floor. Because the PCA is shared, colours can be compared between sites.</p>
     </div>
   </div>
 </div></section>
