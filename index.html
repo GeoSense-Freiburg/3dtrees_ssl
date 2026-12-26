@@ -8,8 +8,16 @@
 :root{--green:#1b5e35;--green-d:#14462a;--ink:#0f172a;--ink2:#374151;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8f6}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}a{color:var(--green)}
-.hero{position:relative;color:#fff;background:radial-gradient(ellipse at 75% 20%,#1f5a3a 0%,#0b1a12 60%)}
-.hero .wrap{padding:110px 20px 70px}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 70% 10%,#1f5a3a 0%,#0b1a12 60%);min-height:94vh;display:flex;flex-direction:column}
+.hero .wrap{position:relative;z-index:2;padding:72px 20px 0;width:100%}
+.hero-art{position:relative;z-index:1;flex:1;min-height:300px;margin-top:-40px;background:url("static/img/hero_pca.webp") center bottom/auto 100% no-repeat;opacity:.9;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(180deg,transparent 0%,#000 38%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;
+  animation:artin 1.8s ease-out both}
+.hero-cap{position:absolute;right:20px;bottom:14px;z-index:2;font-size:12px;color:#b9cbbf}
+@keyframes artin{from{opacity:0;transform:translateY(24px)}to{opacity:.9;transform:none}}
+@media(prefers-reduced-motion:reduce){.hero-art{animation:none}}
+@media(max-width:700px){.hero-art{background-size:auto 80%}}
 .badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;margin-bottom:18px}
 .hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0 0 18px;font-weight:700;max-width:950px;letter-spacing:-.015em}
 .hero h1 span{color:#9be3b5}
@@ -57,7 +65,10 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
     <a class="btn" href="https://3dtrees.earth">3Dtrees.earth</a>
     <span class="btn off">Paper (coming soon)</span>
   </div>
-</div></header>
+</div>
+<div class="hero-art" role="img" aria-label="3DtreesSSL feature PCA of six forest tiles"></div>
+<div class="hero-cap">Tiles coloured by the first three principal components of 3DtreesSSL features</div>
+</header>
 
 <section><div class="wrap">
   <p class="eyebrow">Overview</p>
