@@ -15,7 +15,7 @@ nav b{font-size:18px;letter-spacing:-.01em}nav b span{color:var(--green)}
 nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}nav .links a{text-decoration:none;color:var(--ink2)}nav .links a:hover{color:var(--green)}
 @media(max-width:600px){nav .links{display:none}}
 /* rotating band */
-.band{position:relative;overflow:hidden;padding:28px 0 8px;background:#fff}
+.band{position:relative;overflow:hidden;padding:32px 0 8px;background:#fff}
 .band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:8vw;z-index:2;pointer-events:none}
 .band::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}.band::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
 .track{display:flex;align-items:flex-end;gap:34px;padding-right:34px;width:max-content;animation:roll 90s linear infinite}
@@ -28,7 +28,8 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}n
 @media(prefers-reduced-motion:reduce){.track{animation:none}.band{overflow-x:auto}.tile{animation:none;opacity:1}}
 .bandcap{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 0}
 /* title block */
-.intro{padding:40px 0 56px;border-bottom:1px solid var(--line)}
+.intro{padding:44px 0 8px}
+.over{padding:36px 0 56px;border-bottom:1px solid var(--line)}.over .lead{margin:0}
 h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;margin:0 0 18px;font-weight:700;max-width:960px;letter-spacing:-.015em}
 h1 span{color:var(--green)}
 .authors{font-size:15px;color:var(--ink2);max-width:960px}.authors sup{color:var(--green)}
@@ -66,9 +67,6 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
   <div class="links"><a href="#pca">Feature explorer</a><a href="https://github.com/ayushi-3536/3DtreesSSL_release">Code</a><a href="https://huggingface.co/ayushi3536/3DtreesSSL">Model</a><a href="https://3dtrees.earth">3Dtrees.earth</a></div>
 </div></nav>
 
-<div class="band" aria-label="Forest point clouds from sixteen sites coloured by 3DtreesSSL features"><div class="track" id="track"></div></div>
-<p class="bandcap">Point clouds from 16 forest sites, coloured by the first three principal components of 3DtreesSSL features. Hover to pause.</p>
-
 <header class="intro"><div class="wrap">
   <h1><span>3DtreesSSL</span>: Learning Forest Point Cloud Foundation Models From Community-Contributed Close-Range LiDAR</h1>
   <div class="authors">Ayushi Sharma<sup>1</sup>, Bibek Thapa<sup>2,3</sup>, Rohit Mohan<sup>2</sup>, Kilian Gerberding<sup>1</sup>, Janusch Vajna-Jehle<sup>1</sup>, Daniel Lusk<sup>1</sup>, Julian Frey<sup>4</sup>, Yuanwen Yue<sup>5</sup>, Damien Robert<sup>6</sup>, Konrad Schindler<sup>5</sup>, Abhinav Valada<sup>2</sup>, Teja Kattenborn<sup>1</sup></div>
@@ -79,8 +77,14 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
     <a class="btn" href="https://3dtrees.earth">3Dtrees.earth</a>
     <span class="btn off">Paper (coming soon)</span>
   </div>
-  <p class="lead" style="margin:30px 0 0">3DtreesSSL is a forest point cloud encoder pretrained without labels on community-contributed forest laser scanning data from 3Dtrees.earth. We assess the learned representations on tree species classification, semantic segmentation and individual-tree segmentation.</p>
 </div></header>
+
+<div class="band" aria-label="Forest point clouds from sixteen sites coloured by 3DtreesSSL features"><div class="track" id="track"></div></div>
+<p class="bandcap">Point clouds from 16 forest sites, coloured by the first three principal components of 3DtreesSSL features. Hover to pause.</p>
+
+<section class="over"><div class="wrap">
+  <p class="lead">3DtreesSSL is a forest point cloud encoder pretrained without labels on community-contributed forest laser scanning data from 3Dtrees.earth. We assess the learned representations on tree species classification, semantic segmentation and individual-tree segmentation.</p>
+</div></section>
 
 <section class="alt" id="pca"><div class="wrap">
   <h2>Feature explorer</h2>
