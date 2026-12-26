@@ -3,11 +3,11 @@
 <title>3DtreesSSL</title>
 <meta name="claude:search" content="Project page for 3DtreesSSL, a forest point cloud foundation model pretrained on community-contributed LiDAR. It opens with a continuously scrolling band of forest point clouds from sixteen sites coloured by learned features, then the paper title, authors and links, and a before/after slider between height colouring and feature PCA colouring.">
 <meta name="description" content="3DtreesSSL: a forest point cloud encoder pretrained on community-contributed close-range LiDAR from 3Dtrees.earth.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--green:#1b5e35;--green-d:#14462a;--ink:#0f172a;--ink2:#374151;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8f6}
+:root{--green:#2563eb;--green-d:#1d4ed8;--ink:#0f172a;--ink2:#334155;--muted:#64748b;--line:#e2e8f0;--bg:#f8fafc}
 *{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
-body{margin:0;font:16px/1.65 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
+body{margin:0;font:16px/1.65 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}a{color:var(--green)}
 nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
@@ -15,7 +15,7 @@ nav b{font-size:18px;letter-spacing:-.01em}nav b span{color:var(--green)}
 nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}nav .links a{text-decoration:none;color:var(--ink2)}nav .links a:hover{color:var(--green)}
 @media(max-width:600px){nav .links{display:none}}
 /* rotating band */
-.band{position:relative;overflow:hidden;padding:32px 0 8px;background:#fff}
+.band{position:relative;overflow:hidden;padding:32px 0 8px;background:radial-gradient(ellipse 70% 80% at 50% 55%,#eef2fb 0%,#fff 70%)}
 .band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:8vw;z-index:2;pointer-events:none}
 .band::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}.band::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
 .track{display:flex;align-items:flex-end;gap:34px;padding-right:34px;width:max-content;animation:roll 90s linear infinite}
@@ -30,12 +30,13 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}n
 /* title block */
 .intro{padding:44px 0 8px}
 .over{padding:36px 0 56px;border-bottom:1px solid var(--line)}.over .lead{margin:0}
-h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;margin:0 0 18px;font-weight:700;max-width:960px;letter-spacing:-.015em}
-h1 span{color:var(--green)}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;margin:0 0 18px;font-weight:700;max-width:980px;letter-spacing:-.025em}
+.pill{display:inline-block;background:#dbeafe;color:#1e40af;font-weight:600;font-size:15px;padding:6px 14px;border-radius:999px;margin-bottom:18px}
+h1 span{color:var(--ink)}
 .authors{font-size:15px;color:var(--ink2);max-width:960px}.authors sup{color:var(--green)}
 .affil{font-size:13px;color:var(--muted);margin-top:6px;max-width:960px}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #cfd8d2}
+.btn{display:inline-flex;align-items:center;padding:11px 22px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #cbd5e1}
 .btn:hover{border-color:var(--green);color:var(--green)}
 .btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.primary:hover{background:var(--green-d);color:#fff}
 .btn.off{opacity:.5;pointer-events:none}
@@ -44,7 +45,7 @@ h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0 0 14px;letter-spacing
 .lead{font-size:18px;color:var(--ink2);max-width:780px;margin:0 0 30px}
 /* compare slider */
 .tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.tabs button{border:1px solid #dfe5e1;background:#fff;padding:7px 13px;border-radius:999px;font:600 14px "Noto Sans",sans-serif;color:var(--ink2);cursor:pointer;min-height:36px}
+.tabs button{border:1px solid #cbd5e1;background:#fff;padding:7px 13px;border-radius:999px;font:600 14px Inter,system-ui,sans-serif;color:var(--ink2);cursor:pointer;min-height:36px}
 .tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
 .tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
 .two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
@@ -68,11 +69,12 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
 </div></nav>
 
 <header class="intro"><div class="wrap">
+  <div class="pill">Forest point cloud foundation model</div>
   <h1><span>3DtreesSSL</span>: Learning Forest Point Cloud Foundation Models From Community-Contributed Close-Range LiDAR</h1>
   <div class="authors">Ayushi Sharma<sup>1</sup>, Bibek Thapa<sup>2,3</sup>, Rohit Mohan<sup>2</sup>, Kilian Gerberding<sup>1</sup>, Janusch Vajna-Jehle<sup>1</sup>, Daniel Lusk<sup>1</sup>, Julian Frey<sup>4</sup>, Yuanwen Yue<sup>5</sup>, Damien Robert<sup>6</sup>, Konrad Schindler<sup>5</sup>, Abhinav Valada<sup>2</sup>, Teja Kattenborn<sup>1</sup></div>
   <div class="affil"><sup>1</sup>Chair of Sensor-based Geoinformatics, University of Freiburg · <sup>2</sup>Robot Learning Lab, University of Freiburg · <sup>3</sup>Zuse School ELIZA, Darmstadt · <sup>4</sup>Chair of Forest Growth and Dendroecology, University of Freiburg · <sup>5</sup>ETH Zurich · <sup>6</sup>University of Zurich</div>
   <div class="btns">
-    <a class="btn primary" href="https://github.com/ayushi-3536/3DtreesSSL_release">Code</a>
+    <a class="btn primary" href="https://github.com/ayushi-3536/3DtreesSSL_release">Code →</a>
     <a class="btn" href="https://huggingface.co/ayushi3536/3DtreesSSL">Model on Hugging Face</a>
     <a class="btn" href="https://3dtrees.earth">3Dtrees.earth</a>
     <span class="btn off">Paper (coming soon)</span>
