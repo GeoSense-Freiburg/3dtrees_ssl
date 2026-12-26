@@ -1,51 +1,59 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>3DtreesSSL</title>
-<meta name="claude:search" content="Project page for 3DtreesSSL, a forest point cloud foundation model pretrained on community-contributed LiDAR. Visitors pick a forest site and drag a before/after slider between a height-coloured point cloud and its learned feature PCA colouring. Dark green hero with links to the code and model weights.">
+<meta name="claude:search" content="Project page for 3DtreesSSL, a forest point cloud foundation model pretrained on community-contributed LiDAR. It opens with a continuously scrolling band of forest point clouds from sixteen sites coloured by learned features, then the paper title, authors and links, and a before/after slider between height colouring and feature PCA colouring.">
 <meta name="description" content="3DtreesSSL: a forest point cloud encoder pretrained on community-contributed close-range LiDAR from 3Dtrees.earth.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--green:#1b5e35;--green-d:#14462a;--ink:#0f172a;--ink2:#374151;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8f6}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;font:16px/1.65 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff;overflow-x:clip}
 .wrap{max-width:1100px;margin:0 auto;padding:0 20px}a{color:var(--green)}
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(ellipse at 70% 10%,#1f5a3a 0%,#0b1a12 60%);min-height:94vh;display:flex;flex-direction:column}
-.hero .wrap{position:relative;z-index:2;padding:72px 20px 0;width:100%}
-.hero-art{position:relative;z-index:1;flex:1;min-height:300px;margin-top:-40px;background:url("static/img/hero_pca.webp") center bottom/auto 100% no-repeat;opacity:.9;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 38%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(180deg,transparent 0%,#000 38%),linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;
-  animation:artin 1.8s ease-out both}
-.hero-cap{position:absolute;right:20px;bottom:14px;z-index:2;font-size:12px;color:#b9cbbf}
-@keyframes artin{from{opacity:0;transform:translateY(24px)}to{opacity:.9;transform:none}}
-@media(prefers-reduced-motion:reduce){.hero-art{animation:none}}
-@media(max-width:700px){.hero-art{background-size:auto 80%}}
-.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;margin-bottom:18px}
-.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0 0 18px;font-weight:700;max-width:950px;letter-spacing:-.015em}
-.hero h1 span{color:#9be3b5}
-.authors{font-size:15px;color:#e5efe9;max-width:950px}.authors sup{color:#9be3b5}
-.affil{font-size:13px;color:#b9cbbf;margin-top:6px;max-width:950px}
-.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
-.btn.primary{background:var(--green);border-color:#2f8a55}.btn:hover{background:rgba(255,255,255,.22)}.btn.primary:hover{background:var(--green-d)}
-.btn.off{opacity:.55;pointer-events:none}
+nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:58px}
+nav b{font-size:18px;letter-spacing:-.01em}nav b span{color:var(--green)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}nav .links a{text-decoration:none;color:var(--ink2)}nav .links a:hover{color:var(--green)}
+@media(max-width:600px){nav .links{display:none}}
+/* rotating band */
+.band{position:relative;overflow:hidden;padding:28px 0 8px;background:#fff}
+.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:8vw;z-index:2;pointer-events:none}
+.band::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}.band::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
+.track{display:flex;align-items:flex-end;gap:34px;padding-right:34px;width:max-content;animation:roll 90s linear infinite}
+.band:hover .track{animation-play-state:paused}
+@keyframes roll{to{transform:translateX(-50%)}}
+.tile{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;opacity:0;animation:fadein 1.2s ease-out forwards}
+.tile img{display:block;height:clamp(260px,56vh,560px);width:auto}
+.tile figcaption{font-size:13px;font-weight:600;color:var(--muted)}
+@keyframes fadein{to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.track{animation:none}.band{overflow-x:auto}.tile{animation:none;opacity:1}}
+.bandcap{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 0}
+/* title block */
+.intro{padding:40px 0 56px;border-bottom:1px solid var(--line)}
+h1{font-size:clamp(28px,4.2vw,48px);line-height:1.12;margin:0 0 18px;font-weight:700;max-width:960px;letter-spacing:-.015em}
+h1 span{color:var(--green)}
+.authors{font-size:15px;color:var(--ink2);max-width:960px}.authors sup{color:var(--green)}
+.affil{font-size:13px;color:var(--muted);margin-top:6px;max-width:960px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:var(--ink);background:#fff;border:1px solid #cfd8d2}
+.btn:hover{border-color:var(--green);color:var(--green)}
+.btn.primary{background:var(--green);border-color:var(--green);color:#fff}.btn.primary:hover{background:var(--green-d);color:#fff}
+.btn.off{opacity:.5;pointer-events:none}
 section{padding:72px 0}.alt{background:var(--bg)}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:0 0 8px}
-h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
 .lead{font-size:18px;color:var(--ink2);max-width:780px;margin:0 0 30px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-40px;position:relative;z-index:2}
-.stat{background:#fff;border-radius:16px;padding:20px 16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:center}
-.stat b{display:block;font-size:28px;color:var(--green);line-height:1.1}.stat span{font-size:13px;color:var(--muted);font-weight:600}
-@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
-.tabs{display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin-bottom:18px;flex-wrap:wrap}
-.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font:600 14px "Noto Sans",sans-serif;color:var(--ink2);cursor:pointer}
-.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
-.stage{display:flex;justify-content:center;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.10);padding:18px}
+/* compare slider */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
+.tabs button{border:1px solid #dfe5e1;background:#fff;padding:7px 13px;border-radius:999px;font:600 14px "Noto Sans",sans-serif;color:var(--ink2);cursor:pointer;min-height:36px}
+.tabs button.on{background:var(--green);border-color:var(--green);color:#fff}
+.tabs button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:36px;align-items:start}@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;justify-content:center;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.08);padding:18px}
 .compare{position:relative;max-width:100%;user-select:none;touch-action:none;cursor:ew-resize}
 .compare img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto}
 .compare img.top{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 50%)}
 .handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#0f172a;transform:translateX(-50%)}
 .handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.3)}
-.lbl{position:absolute;top:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(15,23,42,.7);color:#fff;padding:4px 10px;border-radius:999px;pointer-events:none}
+.lbl{position:absolute;top:8px;font-size:12px;font-weight:700;background:rgba(15,23,42,.7);color:#fff;padding:4px 10px;border-radius:999px;pointer-events:none}
 .lbl.l{left:8px}.lbl.r{right:8px}
 .key{font-size:15px;color:var(--ink2)}.key p{margin:0 0 14px}
 .key .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725);margin:4px 0 2px}
@@ -54,8 +62,14 @@ h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0 0 14px;letter-spaci
 footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
 </style></head>
 <body>
-<header class="hero"><div class="wrap">
-  <div class="badge">Forest point cloud foundation model</div>
+<nav><div class="wrap"><b><span>3Dtrees</span>SSL</b>
+  <div class="links"><a href="#pca">Feature explorer</a><a href="https://github.com/ayushi-3536/3DtreesSSL_release">Code</a><a href="https://huggingface.co/ayushi3536/3DtreesSSL">Model</a><a href="https://3dtrees.earth">3Dtrees.earth</a></div>
+</div></nav>
+
+<div class="band" aria-label="Forest point clouds from sixteen sites coloured by 3DtreesSSL features"><div class="track" id="track"></div></div>
+<p class="bandcap">Point clouds from 16 forest sites, coloured by the first three principal components of 3DtreesSSL features. Hover to pause.</p>
+
+<header class="intro"><div class="wrap">
   <h1><span>3DtreesSSL</span>: Learning Forest Point Cloud Foundation Models From Community-Contributed Close-Range LiDAR</h1>
   <div class="authors">Ayushi Sharma<sup>1</sup>, Bibek Thapa<sup>2,3</sup>, Rohit Mohan<sup>2</sup>, Kilian Gerberding<sup>1</sup>, Janusch Vajna-Jehle<sup>1</sup>, Daniel Lusk<sup>1</sup>, Julian Frey<sup>4</sup>, Yuanwen Yue<sup>5</sup>, Damien Robert<sup>6</sup>, Konrad Schindler<sup>5</sup>, Abhinav Valada<sup>2</sup>, Teja Kattenborn<sup>1</sup></div>
   <div class="affil"><sup>1</sup>Chair of Sensor-based Geoinformatics, University of Freiburg · <sup>2</sup>Robot Learning Lab, University of Freiburg · <sup>3</sup>Zuse School ELIZA, Darmstadt · <sup>4</sup>Chair of Forest Growth and Dendroecology, University of Freiburg · <sup>5</sup>ETH Zurich · <sup>6</sup>University of Zurich</div>
@@ -65,20 +79,11 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
     <a class="btn" href="https://3dtrees.earth">3Dtrees.earth</a>
     <span class="btn off">Paper (coming soon)</span>
   </div>
-</div>
-<div class="hero-art" role="img" aria-label="3DtreesSSL feature PCA of six forest tiles"></div>
-<div class="hero-cap">Tiles coloured by the first three principal components of 3DtreesSSL features</div>
-</header>
-
-<section><div class="wrap">
-  <p class="eyebrow">Overview</p>
-  <h2>Self-supervised pretraining on community-contributed LiDAR</h2>
-  <p class="lead">3DtreesSSL is a forest point cloud encoder pretrained without labels on community-contributed forest laser scanning data from 3Dtrees.earth. We assess the learned representations on tree species classification, semantic segmentation and individual-tree segmentation.</p>
-</div></section>
+  <p class="lead" style="margin:30px 0 0">3DtreesSSL is a forest point cloud encoder pretrained without labels on community-contributed forest laser scanning data from 3Dtrees.earth. We assess the learned representations on tree species classification, semantic segmentation and individual-tree segmentation.</p>
+</div></header>
 
 <section class="alt" id="pca"><div class="wrap">
-  <p class="eyebrow">What the encoder learns</p>
-  <h2>Feature representations across forests</h2>
+  <h2>Feature explorer</h2>
   <p class="lead">Drag the slider to compare each tile coloured by height with the same tile coloured by the first three principal components of the multiscale 3DtreesSSL encoder features. PCA is performed independently for each tile.</p>
   <div class="tabs" id="tabs"></div>
   <div class="two">
@@ -100,19 +105,24 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
 <footer><div class="wrap">3DtreesSSL · University of Freiburg · This page is updated as the project progresses.</div></footer>
 
 <script>
-const SITES=[["1480_Gabon","Gabon"],["1478_Borneo","Borneo"],["1485_French_Guiana","French Guiana"],["1197_Australia","Australia"],["2075_South_Africa","South Africa"],["279_Germany","Germany"],["627_Czech_Republic","Czech Republic"],["1016_Alaska","Alaska"],["661_Norway","Norway"]];
+{
+const SHOW=[["1480_Gabon","Gabon"],["1002_Finland","Finland"],["1478_Borneo","Borneo"],["2075_South_Africa","South Africa"],["1016_Alaska","Alaska"],["133_Netherlands","Netherlands"],["1855_Tasmania","Tasmania"],["728_Canary_Islands","Canary Islands"],["279_Germany","Germany"],["1330_Siberia","Siberia"],["1485_French_Guiana","French Guiana"],["244_Romania","Romania"],["1197_Australia","Australia"],["627_Czech_Republic","Czech Republic"],["952_Spain","Spain"],["661_Norway","Norway"]];
+const SLIDER=SHOW;
+const track=document.getElementById("track");
+const fig=([id,name],i)=>`<figure class="tile" style="animation-delay:${Math.min(i,6)*0.12}s"><img src="static/img/show/${id}.webp" alt="${name}" ${i<6?'':'loading="lazy"'}><figcaption>${name}</figcaption></figure>`;
+track.innerHTML=SHOW.map(fig).join("")+SHOW.map((s,i)=>fig(s,i+16)).join("");
+
 const tabs=document.getElementById("tabs"),ch=document.getElementById("c-h"),cp=document.getElementById("c-p"),cmp=document.getElementById("cmp"),h=document.getElementById("h"),nm=document.getElementById("site-name");
-let pos=50;
-function setPos(p){pos=Math.max(0,Math.min(100,p));cp.style.clipPath=`inset(0 0 0 ${pos}%)`;h.style.left=pos+"%";}
-function show(i){const [id,name]=SITES[i];ch.src=`static/img/pca/${id}_height.webp`;cp.src=`static/img/pca/${id}_pca.webp`;nm.textContent=name;
+function setPos(p){p=Math.max(0,Math.min(100,p));cp.style.clipPath=`inset(0 0 0 ${p}%)`;h.style.left=p+"%";}
+function show(i){const [id,name]=SLIDER[i];ch.src=`static/img/pca/${id}_height.webp`;cp.src=`static/img/pca/${id}_pca.webp`;nm.textContent=name;
   [...tabs.children].forEach((b,j)=>b.classList.toggle("on",j===i));setPos(50);}
-SITES.forEach(([id,name],i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>show(i);tabs.appendChild(b);});
-SITES.forEach(([id])=>{new Image().src=`static/img/pca/${id}_pca.webp`;new Image().src=`static/img/pca/${id}_height.webp`;});
+SLIDER.forEach(([id,name],i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>show(i);tabs.appendChild(b);});
 let drag=false;
-function mv(e){const r=cmp.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;setPos(x/r.width*100);}
+function mv(e){const r=cmp.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100);}
 cmp.addEventListener("pointerdown",e=>{drag=true;cmp.setPointerCapture(e.pointerId);mv(e);});
 cmp.addEventListener("pointermove",e=>{if(drag)mv(e);});
 cmp.addEventListener("pointerup",()=>drag=false);
 show(0);
+}
 </script>
 </body></html>
