@@ -80,7 +80,7 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
 <div class="wrap pcawrap">
 <h2>PCA analysis</h2>
 <div class="band" aria-label="Forest point clouds from sixteen sites coloured by 3DtreesSSL features"><div class="track" id="track"></div></div>
-<p class="bandcap">Point clouds from 16 forest sites, coloured by the first three principal components of 3DtreesSSL features. One PCA is fitted on all 16 tiles, so colours are comparable across sites. Hover to pause.</p>
+<p class="bandcap">Point clouds from 16 forest sites, coloured by the first three principal components of 3DtreesSSL features. Hover to pause.</p>
 </div>
 
 <section class="over"><div class="wrap">
@@ -89,7 +89,7 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
 
 <section class="alt" id="pca"><div class="wrap">
   <h2>Feature explorer</h2>
-  <p class="lead">Drag the slider to compare each tile coloured by height with the same tile coloured by the first three principal components of the multiscale 3DtreesSSL encoder features. One PCA is fitted jointly on all 16 tiles, so the same colour marks similar features in every site.</p>
+  <p class="lead">Drag the slider to compare each tile coloured by height with the same tile coloured by the first three principal components of the multiscale 3DtreesSSL encoder features. PCA is performed independently for each tile.</p>
   <div class="tabs" id="tabs"></div>
   <div class="two">
     <div class="stage"><div class="compare" id="cmp">
@@ -102,7 +102,7 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
       <p><b id="site-name"></b></p>
       <p>Height<div class="bar"></div><span class="small">low → high</span></p>
       <p>Feature PCA<div class="pcabar"></div><span class="small">first three components mapped to RGB; similar colours mean similar features</span></p>
-      <p class="small">No labels are used during pretraining. Across sites, recurring feature patterns appear for structural components such as stems, branches, foliage and the forest floor. Because the PCA is shared, colours can be compared between sites.</p>
+      <p class="small">No labels are used during pretraining. Across sites, recurring feature patterns appear for structural components such as stems, branches, foliage and the forest floor. Colours are comparable within a tile, not between tiles.</p>
     </div>
   </div>
 </div></section>
