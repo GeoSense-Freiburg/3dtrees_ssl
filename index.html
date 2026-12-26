@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3DtreesSSL</title>
+<meta name="description" content="3DtreesSSL: a forest point cloud encoder pretrained on community-contributed close-range LiDAR from 3Dtrees.earth.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--green:#1b5e35;--green-d:#14462a;--ink:#0f172a;--ink2:#374151;--muted:#6b7280;--line:#e5e7eb;--bg:#f7f8f6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font:16px/1.65 "Noto Sans",system-ui,sans-serif;color:var(--ink);background:#fff}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}a{color:var(--green)}
+.hero{position:relative;color:#fff;background:radial-gradient(ellipse at 75% 20%,#1f5a3a 0%,#0b1a12 60%)}
+.hero .wrap{padding:110px 20px 70px}
+.badge{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;margin-bottom:18px}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.12;margin:0 0 18px;font-weight:700;max-width:950px;letter-spacing:-.015em}
+.hero h1 span{color:#9be3b5}
+.authors{font-size:15px;color:#e5efe9;max-width:950px}.authors sup{color:#9be3b5}
+.affil{font-size:13px;color:#b9cbbf;margin-top:6px;max-width:950px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none;color:#fff;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
+.btn.primary{background:var(--green);border-color:#2f8a55}.btn:hover{background:rgba(255,255,255,.22)}.btn.primary:hover{background:var(--green-d)}
+.btn.off{opacity:.55;pointer-events:none}
+section{padding:72px 0}.alt{background:var(--bg)}
+.eyebrow{font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--green);margin:0 0 8px}
+h2{font-size:clamp(26px,3.2vw,36px);line-height:1.2;margin:0 0 14px;letter-spacing:-.01em}
+.lead{font-size:18px;color:var(--ink2);max-width:780px;margin:0 0 30px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:-40px;position:relative;z-index:2}
+.stat{background:#fff;border-radius:16px;padding:20px 16px;box-shadow:0 10px 30px rgba(15,23,42,.10);text-align:center}
+.stat b{display:block;font-size:28px;color:var(--green);line-height:1.1}.stat span{font-size:13px;color:var(--muted);font-weight:600}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.tabs{display:inline-flex;background:#eef1ef;border-radius:12px;padding:4px;margin-bottom:18px;flex-wrap:wrap}
+.tabs button{border:0;background:transparent;padding:8px 14px;border-radius:9px;font:600 14px "Noto Sans",sans-serif;color:var(--ink2);cursor:pointer}
+.tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:40px;align-items:start}@media(max-width:860px){.two{grid-template-columns:1fr}}
+.stage{display:flex;justify-content:center;background:#fff;border-radius:18px;box-shadow:0 10px 30px rgba(15,23,42,.10);padding:18px}
+.compare{position:relative;max-width:100%;user-select:none;touch-action:none;cursor:ew-resize}
+.compare img{display:block;max-width:100%;max-height:74vh;width:auto;height:auto}
+.compare img.top{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 50%)}
+.handle{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#0f172a;transform:translateX(-50%)}
+.handle::after{content:"⇆";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;color:var(--green);display:grid;place-items:center;font-weight:700;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.lbl{position:absolute;top:8px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(15,23,42,.7);color:#fff;padding:4px 10px;border-radius:999px;pointer-events:none}
+.lbl.l{left:8px}.lbl.r{right:8px}
+.key{font-size:15px;color:var(--ink2)}.key p{margin:0 0 14px}
+.key .bar{height:12px;border-radius:6px;background:linear-gradient(90deg,#440154,#3b528b,#21918c,#5ec962,#fde725);margin:4px 0 2px}
+.key .pcabar{height:12px;border-radius:6px;background:linear-gradient(90deg,#e6409b,#f2a33a,#b7e24d,#39d9a0,#3a8ee6,#7d4ce0);margin:4px 0 2px}
+.small{font-size:13px;color:var(--muted)}
+footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var(--line)}
+</style></head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="badge">Forest point cloud foundation model</div>
+  <h1><span>3DtreesSSL</span>: Learning Forest Point Cloud Foundation Models From Community-Contributed Close-Range LiDAR</h1>
+  <div class="authors">Ayushi Sharma<sup>1</sup>, Bibek Thapa<sup>2,3</sup>, Rohit Mohan<sup>2</sup>, Kilian Gerberding<sup>1</sup>, Janusch Vajna-Jehle<sup>1</sup>, Daniel Lusk<sup>1</sup>, Julian Frey<sup>4</sup>, Yuanwen Yue<sup>5</sup>, Damien Robert<sup>6</sup>, Konrad Schindler<sup>5</sup>, Abhinav Valada<sup>2</sup>, Teja Kattenborn<sup>1</sup></div>
+  <div class="affil"><sup>1</sup>Chair of Sensor-based Geoinformatics, University of Freiburg · <sup>2</sup>Robot Learning Lab, University of Freiburg · <sup>3</sup>Zuse School ELIZA, Darmstadt · <sup>4</sup>Chair of Forest Growth and Dendroecology, University of Freiburg · <sup>5</sup>ETH Zurich · <sup>6</sup>University of Zurich</div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/ayushi-3536/3DtreesSSL_release">Code</a>
+    <a class="btn" href="https://huggingface.co/ayushi3536/3DtreesSSL">Model on Hugging Face</a>
+    <a class="btn" href="https://3dtrees.earth">3Dtrees.earth</a>
+    <span class="btn off">Paper (coming soon)</span>
+  </div>
+</div></header>
+
+<div class="wrap"><div class="stats">
+  <div class="stat"><b>62.1 B</b><span>points</span></div>
+  <div class="stat"><b>1,584</b><span>forest sites</span></div>
+  <div class="stat"><b>201,742</b><span>pretraining tiles</span></div>
+  <div class="stat"><b>TLS · MLS · ULS</b><span>laser scanning platforms</span></div>
+</div></div>
+
+<section><div class="wrap">
+  <p class="eyebrow">Overview</p>
+  <h2>Self-supervised pretraining on community-contributed LiDAR</h2>
+  <p class="lead">3DtreesSSL is a forest point cloud encoder pretrained without labels on data from 3Dtrees.earth: 62.1 billion points from 1,584 forest sites, surveyed with terrestrial, mobile and UAV laser scanning across diverse ecological settings. We assess the learned representations on tree species classification, semantic segmentation and individual-tree segmentation.</p>
+</div></section>
+
+<section class="alt" id="pca"><div class="wrap">
+  <p class="eyebrow">What the encoder learns</p>
+  <h2>Feature representations across forests</h2>
+  <p class="lead">Drag the slider to compare each tile coloured by height with the same tile coloured by the first three principal components of the multiscale 3DtreesSSL encoder features. PCA is performed independently for each tile.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="two">
+    <div class="stage"><div class="compare" id="cmp">
+      <img id="c-h" alt="Tile coloured by height">
+      <img id="c-p" class="top" alt="Tile coloured by feature PCA">
+      <div class="handle" id="h"></div>
+      <span class="lbl l">Height</span><span class="lbl r">Feature PCA</span>
+    </div></div>
+    <div class="key">
+      <p><b id="site-name"></b></p>
+      <p>Height<div class="bar"></div><span class="small">low → high</span></p>
+      <p>Feature PCA<div class="pcabar"></div><span class="small">first three components mapped to RGB; similar colours mean similar features</span></p>
+      <p class="small">No labels are used during pretraining. Across sites, recurring feature patterns appear for structural components such as stems, branches, foliage and the forest floor. Colours are comparable within a tile, not between tiles.</p>
+    </div>
+  </div>
+</div></section>
+
+<footer><div class="wrap">3DtreesSSL · University of Freiburg · This page is updated as the project progresses.</div></footer>
+
+<script>
+const SITES=[["1480_Gabon","Gabon"],["1478_Borneo","Borneo"],["1485_French_Guiana","French Guiana"],["1197_Australia","Australia"],["2075_South_Africa","South Africa"],["279_Germany","Germany"],["627_Czech_Republic","Czech Republic"],["1016_Alaska","Alaska"],["661_Norway","Norway"]];
+const tabs=document.getElementById("tabs"),ch=document.getElementById("c-h"),cp=document.getElementById("c-p"),cmp=document.getElementById("cmp"),h=document.getElementById("h"),nm=document.getElementById("site-name");
+let pos=50;
+function setPos(p){pos=Math.max(0,Math.min(100,p));cp.style.clipPath=`inset(0 0 0 ${pos}%)`;h.style.left=pos+"%";}
+function show(i){const [id,name]=SITES[i];ch.src=`static/img/pca/${id}_height.webp`;cp.src=`static/img/pca/${id}_pca.webp`;nm.textContent=name;
+  [...tabs.children].forEach((b,j)=>b.classList.toggle("on",j===i));setPos(50);}
+SITES.forEach(([id,name],i)=>{const b=document.createElement("button");b.textContent=name;b.onclick=()=>show(i);tabs.appendChild(b);});
+SITES.forEach(([id])=>{new Image().src=`static/img/pca/${id}_pca.webp`;new Image().src=`static/img/pca/${id}_height.webp`;});
+let drag=false;
+function mv(e){const r=cmp.getBoundingClientRect();const x=(e.touches?e.touches[0].clientX:e.clientX)-r.left;setPos(x/r.width*100);}
+cmp.addEventListener("pointerdown",e=>{drag=true;cmp.setPointerCapture(e.pointerId);mv(e);});
+cmp.addEventListener("pointermove",e=>{if(drag)mv(e);});
+cmp.addEventListener("pointerup",()=>drag=false);
+show(0);
+</script>
+</body></html>
