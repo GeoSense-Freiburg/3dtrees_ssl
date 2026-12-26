@@ -15,8 +15,9 @@ nav b{font-size:18px;letter-spacing:-.01em}nav b span{color:var(--green)}
 nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}nav .links a{text-decoration:none;color:var(--ink2)}nav .links a:hover{color:var(--green)}
 @media(max-width:600px){nav .links{display:none}}
 /* rotating band */
-.band{position:relative;overflow:hidden;padding:32px 0 8px;background:radial-gradient(ellipse 70% 80% at 50% 55%,#eef2fb 0%,#fff 70%)}
-.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:8vw;z-index:2;pointer-events:none}
+.pcawrap{padding-top:28px}.pcawrap h2{margin:0 0 4px}
+.band{position:relative;overflow:hidden;border-radius:18px;padding:28px 0 8px;background:radial-gradient(ellipse 70% 80% at 50% 55%,#eef2fb 0%,#fff 70%)}
+.band::before,.band::after{content:"";position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
 .band::before{left:0;background:linear-gradient(90deg,#fff,rgba(255,255,255,0))}.band::after{right:0;background:linear-gradient(270deg,#fff,rgba(255,255,255,0))}
 .track{display:flex;align-items:flex-end;gap:34px;padding-right:34px;width:max-content;animation:roll 90s linear infinite}
 .band:hover .track{animation-play-state:paused}
@@ -26,7 +27,7 @@ nav .links{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;font-weight:600}n
 .tile figcaption{font-size:13px;font-weight:600;color:var(--muted)}
 @keyframes fadein{to{opacity:1}}
 @media(prefers-reduced-motion:reduce){.track{animation:none}.band{overflow-x:auto}.tile{animation:none;opacity:1}}
-.bandcap{text-align:center;font-size:13px;color:var(--muted);margin:6px 0 0}
+.bandcap{text-align:left;font-size:13px;color:var(--muted);margin:6px 0 0}
 /* title block */
 .intro{padding:44px 0 8px}
 .over{padding:36px 0 56px;border-bottom:1px solid var(--line)}.over .lead{margin:0}
@@ -81,8 +82,11 @@ footer{padding:36px 0;font-size:13px;color:var(--muted);border-top:1px solid var
   </div>
 </div></header>
 
+<div class="wrap pcawrap">
+<h2>PCA analysis</h2>
 <div class="band" aria-label="Forest point clouds from sixteen sites coloured by 3DtreesSSL features"><div class="track" id="track"></div></div>
 <p class="bandcap">Point clouds from 16 forest sites, coloured by the first three principal components of 3DtreesSSL features. Hover to pause.</p>
+</div>
 
 <section class="over"><div class="wrap">
   <p class="lead">3DtreesSSL is a forest point cloud encoder pretrained without labels on community-contributed forest laser scanning data from 3Dtrees.earth. We assess the learned representations on tree species classification, semantic segmentation and individual-tree segmentation.</p>
